@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.specify/scripts/bash/create-phr.sh --title \"Initial constitution creation\" --stage constitution --json)",
+      "Bash(cd:*)",
+      "Bash(powershell.exe -ExecutionPolicy Bypass -File .specify/scripts/powershell/create-new-feature.ps1 -Json -Number 1 -ShortName \"cli-todo-manager\" \"Build a command-line Todo application in Python. User should be able to: Add a new task, Delete a task, Update an existing task, View all tasks, Mark a task as complete. Tasks are stored in memory only \\(no database needed for phase 1\\). The app runs in the terminal and shows a simple menu\")",
+      "Bash(powershell.exe -ExecutionPolicy Bypass -Command \"& ''.\\\\.specify\\\\scripts\\\\powershell\\\\create-new-feature.ps1'' -Json -Number 1 -ShortName ''cli-todo-manager'' ''Build a command-line Todo application in Python. User should be able to: Add a new task, Delete a task, Update an existing task, View all tasks, Mark a task as complete. Tasks are stored in memory only \\(no database needed for phase 1\\). The app runs in the terminal and shows a simple menu''\")",
+      "WebSearch",
+      "Bash(powershell.exe -ExecutionPolicy Bypass -File .specify/scripts/powershell/update-agent-context.ps1 -AgentType claude)",
+      "Bash(powershell.exe -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json)",
+      "Bash(powershell.exe -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(python -m pytest tests/unit/ -v)",
+      "Bash(python -m pytest tests/unit/test_todo_service.py::test_add_task_success -v)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -m pytest tests/unit/test_todo_service.py::test_mark_complete_success -v)",
+      "Bash(find tests:*)"
+    ]
+  }
+}
